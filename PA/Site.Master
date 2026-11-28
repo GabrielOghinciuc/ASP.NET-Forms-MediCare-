@@ -1,0 +1,86 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="PA.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="ro">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - MediCare Pro</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+            </Scripts>
+        </asp:ScriptManager>
+
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-clinica mb-4">
+            <div class="container">
+                <a class="navbar-brand fw-bold" runat="server" href="~/">MediCare Pro</a>
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-label="Navigare">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-between">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/">Acasa</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Pacienti.aspx">Pacienti</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Programari.aspx">Programari</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Statistici.aspx">Statistici &amp; Harta</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Raport.aspx">Raport</a></li>
+                        <li class="nav-item"><a class="nav-link text-warning fw-semibold" runat="server" href="~/ClinicaMvc/Index">Panou MVC</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/About.aspx">Arhitectura &amp; ERD</a></li>
+                    </ul>
+                    <div class="d-flex align-items-center text-light small gap-3">
+                        <asp:LoginView ID="MasterLoginView" runat="server">
+                            <AnonymousTemplate>
+                                <span class="text-white-50">Neautentificat</span>
+                                <a class="btn btn-outline-light btn-sm" runat="server" href="~/Login.aspx">Autentificare</a>
+                            </AnonymousTemplate>
+                            <LoggedInTemplate>
+                                <span>Utilizator: <strong><asp:LoginName ID="LoginName1" runat="server" /></strong></span>
+                                <asp:LoginStatus ID="LoginStatus1" runat="server"
+                                    LogoutText="Deconectare"
+                                    LogoutAction="Redirect"
+                                    LogoutPageUrl="~/Login.aspx"
+                                    CssClass="btn btn-outline-warning btn-sm ms-2" />
+                            </LoggedInTemplate>
+                        </asp:LoginView>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container body-content pb-4">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <hr class="mt-5 no-print" />
+            <footer class="text-muted small d-flex justify-content-between no-print">
+                <span>&copy; <%: DateTime.Now.Year %> - MediCare Pro | Proiect ASP.NET Web Forms + MVC + SQL Server</span>
+                <span>C# .NET Framework 4.8.1 | ADO.NET | Entity Framework 6 | LINQ</span>
+            </footer>
+        </div>
+    </form>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+</body>
+</html>

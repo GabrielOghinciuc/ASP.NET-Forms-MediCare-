@@ -1,0 +1,56 @@
+@model List<PA.DataAccess.MedicDetaliuViewModel>
+@{
+    ViewBag.Title = "Gestiune Medici (MVC)";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+        <h2 class="fw-bold mb-0">Echipa Medicala (ASP.NET MVC + EF6)</h2>
+        <p class="text-muted small mb-0">Filtrare dinamica cu Entity Framework 6 si navigare catre detalii OOP.</p>
+    </div>
+    <a href="@Url.Action("AdaugaMedic", "ClinicaMvc")" class="btn btn-primary fw-semibold">+ Adauga Medic Nou</a>
+</div>
+
+@if (TempData["MesajSucces"] != null)
+{
+    <div class="alert alert-success">@TempData["MesajSucces"]</div>
+}
+
+<div class="card card-modern p-3 mb-4">
+    @using (Html.BeginForm("Medici", "ClinicaMvc", FormMethod.Get, new { @class = "row g-2 align-items-end" }))
+    {
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold">Specializare</label>
+            @Html.DropDownList("specializareId", ViewBag.Specializari as SelectList, "Toate specializarile", new { @class = "form-select form-select-sm" })
+        </div>
+        <div class="col-md-5">
+            <label class="form-label small fw-semibold">Cauta dupa nume</label>
+            <input type="text" name="cautare" value="@ViewBag.Cautare" class="form-control form-control-sm" placeholder="ex: Popescu, Cardiologie..." />
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary btn-sm flex-grow-1">Filtreaza</button>
+            <a href="@Url.Action("Medici", "ClinicaMvc")" class="btn btn-outline-secondary btn-sm">Reset</a>
+        </div>
+    }
+</div>
+
+<div class="row g-3">
+    @foreach (var m in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card card-modern p-3 h-100">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h5 class="fw-bold text-primary mb-0">@m.NumeComplet</h5>
+                    <span class="badge bg-info text-dark">@m.Specializare</span>
+                </div>
+                <div class="small text-muted mb-2">@m.GradProfesional | @m.LocatieCabinet</div>
+                <div class="small mb-1">Email: <strong>@m.Email</strong></div>
+                <div class="small mb-2">Telefon: <strong>@m.Telefon</strong></div>
+                <div class="border-top pt-2 mt-auto d-flex justify-content-between align-items-center">
+                    <span class="small">Tarif: <strong>@m.TarifConsultatie.ToString("N0") RON</strong></span>
+                    <a href="@Url.Action("DetaliiMedic", "ClinicaMvc", new { id = m.Id })" class="btn btn-outline-primary btn-sm">Vezi detalii</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

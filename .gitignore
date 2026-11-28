@@ -1,0 +1,21 @@
+# Visual Studio & .NET
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# NuGet packages (restored via Visual Studio / NuGet)
+packages/
+
+# Generated runtime files
+PA/Content/Charts/*.png
+PA/App_Data/ClinicaDB_log.ldf
+PA/App_Data/programari.xml
+PA/App_Data/programari.bin

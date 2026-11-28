@@ -1,0 +1,49 @@
+@model PA.DataAccess.MedicEntity
+@{
+    ViewBag.Title = "Adauga Medic (MVC)";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="card card-modern p-4">
+            <h3 class="fw-bold text-primary mb-1">Adauga Medic Nou (ASP.NET MVC + EF6)</h3>
+            <p class="text-muted small mb-3">Formular MVC cu validare Regex server-side si salvare prin <code>ClinicaDbContext</code>.</p>
+
+            @using (Html.BeginForm("AdaugaMedic", "ClinicaMvc", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(false, "", new { @class = "text-danger small mb-3" })
+
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Nume complet</label>
+                    @Html.TextBoxFor(m => m.NumeComplet, new { @class = "form-control form-control-sm", placeholder = "ex: Dr. Sorin Ionescu" })
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Specializare</label>
+                    @Html.DropDownListFor(m => m.SpecializareId, ViewBag.Specializari as SelectList, "-- Selecteaza --", new { @class = "form-select form-select-sm" })
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Grad profesional</label>
+                    @Html.DropDownListFor(m => m.GradProfesional, new SelectList(new[] { "Medic Specialist", "Medic Primar", "Conferentiar Univ. Dr.", "Profesor Univ. Dr." }), new { @class = "form-select form-select-sm" })
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Email</label>
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control form-control-sm", placeholder = "ex: sorin.ionescu@medicare.ro" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Telefon (format RO)</label>
+                    @Html.TextBoxFor(m => m.Telefon, new { @class = "form-control form-control-sm", placeholder = "ex: 0722999888" })
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary fw-semibold flex-grow-1">Salveaza prin Entity Framework</button>
+                    <a href="@Url.Action("Medici", "ClinicaMvc")" class="btn btn-outline-secondary">Anuleaza</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

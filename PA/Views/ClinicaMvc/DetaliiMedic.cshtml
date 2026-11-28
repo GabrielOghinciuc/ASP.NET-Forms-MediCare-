@@ -1,0 +1,35 @@
+@model PA.DataAccess.MedicDetaliuViewModel
+@{
+    ViewBag.Title = "Detalii Medic";
+}
+
+<div class="mb-3">
+    <a href="@Url.Action("Medici", "ClinicaMvc")" class="btn btn-outline-secondary btn-sm">&laquo; Inapoi la lista medici</a>
+</div>
+
+<div class="card card-modern p-4">
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+        <div>
+            <h3 class="fw-bold text-primary mb-1">@Model.NumeComplet</h3>
+            <div class="text-muted">@Model.GradProfesional | Specializare: <strong>@Model.Specializare</strong></div>
+        </div>
+        <span class="badge bg-success fs-6">@(Model.Activ ? "Activ" : "Inactiv")</span>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <ul class="list-group list-group-flush small">
+                <li class="list-group-item d-flex justify-content-between"><span>Cabinet:</span><strong>@Model.LocatieCabinet</strong></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Email:</span><strong>@Model.Email</strong></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Telefon:</span><strong>@Model.Telefon</strong></li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <ul class="list-group list-group-flush small">
+                <li class="list-group-item d-flex justify-content-between"><span>Tarif standard consultatie:</span><strong>@Model.TarifConsultatie.ToString("N2") RON</strong></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Onorariu net calculat (metoda OOP):</span><strong class="text-primary">@Model.OnorariuNetEstimat.ToString("N2") RON</strong></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Programari / Venit generat:</span><strong class="text-success">@Model.NumarProgramari (@Model.VenitGenerat.ToString("N2") RON)</strong></li>
+            </ul>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,85 @@
+@model PA.DataAccess.DashboardClinicaViewModel
+@{
+    ViewBag.Title = "Panou ASP.NET MVC";
+}
+
+<div class="p-4 rounded-3 text-white mb-4" style="background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <span class="badge bg-warning text-dark mb-2">Model | View | Controller</span>
+            <h2 class="fw-bold mb-1">Panou ASP.NET MVC 5 &amp; Entity Framework 6</h2>
+            <p class="mb-0 small opacity-75">
+                Pagini Razor servite de <code>ClinicaMvcController</code> utilizand <code>ClinicaDbContext</code> si interogari LINQ to Databases.
+            </p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="@Url.Action("Medici", "ClinicaMvc")" class="btn btn-light btn-sm fw-semibold">Lista Medici (EF6)</a>
+            <a href="@Url.Action("AdaugaMedic", "ClinicaMvc")" class="btn btn-outline-light btn-sm">+ Adauga Medic</a>
+            <a href="@Url.Action("AnalizaLinq", "ClinicaMvc")" class="btn btn-warning btn-sm fw-semibold">Analiza LINQ</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card kpi-card p-3 border-start border-4 border-primary">
+            <div class="text-muted small">Medici (EF6)</div>
+            <div class="fs-2 fw-bold text-primary">@Model.TotalMedici</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card kpi-card p-3 border-start border-4 border-info">
+            <div class="text-muted small">Pacienti (EF6)</div>
+            <div class="fs-2 fw-bold text-info">@Model.TotalPacienti</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card kpi-card p-3 border-start border-4 border-warning">
+            <div class="text-muted small">Programari (EF6)</div>
+            <div class="fs-2 fw-bold text-warning">@Model.TotalProgramari</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card kpi-card p-3 border-start border-4 border-success">
+            <div class="text-muted small">Venit Finalizat</div>
+            <div class="fs-2 fw-bold text-success">@Model.VenitTotalFinalizat.ToString("N2") RON</div>
+        </div>
+    </div>
+</div>
+
+<div class="card card-modern p-4">
+    <h5 class="fw-bold mb-3">Performanta Medici (Interogare LINQ to Databases prin Entity Framework)</h5>
+    <div class="table-responsive">
+        <table class="table table-hover table-sm align-middle grid-modern mb-0">
+            <thead>
+                <tr>
+                    <th>Medic</th>
+                    <th>Specializare</th>
+                    <th>Grad</th>
+                    <th>Tarif (RON)</th>
+                    <th>Onorariu Net (-30%)</th>
+                    <th>Programari</th>
+                    <th>Venit Generat</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var m in Model.TopMedici)
+                {
+                    <tr>
+                        <td class="fw-semibold">@m.NumeComplet</td>
+                        <td>@m.Specializare</td>
+                        <td>@m.GradProfesional</td>
+                        <td>@m.TarifConsultatie.ToString("N2")</td>
+                        <td class="text-muted">@m.OnorariuNetEstimat.ToString("N2")</td>
+                        <td><span class="badge bg-primary">@m.NumarProgramari</span></td>
+                        <td class="fw-semibold text-success">@m.VenitGenerat.ToString("N2") RON</td>
+                        <td>
+                            <a href="@Url.Action("DetaliiMedic", "ClinicaMvc", new { id = m.Id })" class="btn btn-outline-primary btn-sm py-0">Detalii</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

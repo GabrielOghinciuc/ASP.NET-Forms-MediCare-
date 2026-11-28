@@ -1,0 +1,69 @@
+@model PA.BusinessLogic.RezumatAnalizaLinq
+@{
+    ViewBag.Title = "Analiza LINQ to Objects & LINQ to Databases";
+    var efDashboard = ViewBag.RezultatEf as PA.DataAccess.DashboardClinicaViewModel;
+}
+
+<h2 class="fw-bold mb-1">Analiza LINQ to Objects &amp; LINQ to Databases</h2>
+<p class="text-muted small mb-4">
+    Comparatie directa intre interogarile <strong>LINQ to Objects</strong> (pe colectii in memorie) si <strong>LINQ to Databases</strong> (prin Entity Framework 6).
+</p>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card card-modern p-4 h-100">
+            <h5 class="fw-bold text-primary mb-3">1. LINQ to Objects (AnalizaLinqService)</h5>
+            <table class="table table-sm table-bordered small mb-0">
+                <thead>
+                    <tr>
+                        <th>Specializare</th>
+                        <th>Programari</th>
+                        <th>Venit Total</th>
+                        <th>Tarif Mediu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var s in Model.StatisticiSpecializari)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@s.Specializare</td>
+                            <td>@s.NumarProgramari</td>
+                            <td>@s.VenitTotal.ToString("N2") RON</td>
+                            <td>@s.TarifMediu.ToString("N2") RON</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card card-modern p-4 h-100">
+            <h5 class="fw-bold text-success mb-3">2. LINQ to Databases (Entity Framework 6)</h5>
+            <table class="table table-sm table-bordered small mb-0">
+                <thead>
+                    <tr>
+                        <th>Specializare</th>
+                        <th>Programari</th>
+                        <th>Venit Total</th>
+                        <th>Tarif Mediu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (efDashboard != null)
+                    {
+                        foreach (var s in efDashboard.StatisticiLinq)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@s.Specializare</td>
+                                <td>@s.NumarProgramari</td>
+                                <td>@s.VenitTotal.ToString("N2") RON</td>
+                                <td>@s.TarifMediu.ToString("N2") RON</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

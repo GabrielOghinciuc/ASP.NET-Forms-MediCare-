@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - MediCare Pro (ASP.NET MVC)</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/Site.css" rel="stylesheet" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-clinica mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="@Url.Content("~/")">MediCare Pro</a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mvcNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between" id="mvcNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="@Url.Content("~/")">Acasa (WebForms)</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Content("~/Pacienti.aspx")">Pacienti</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Content("~/Programari.aspx")">Programari</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Content("~/Statistici.aspx")">Statistici &amp; Harta</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Content("~/Raport.aspx")">Raport</a></li>
+                    <li class="nav-item"><a class="nav-link active text-warning fw-semibold" href="@Url.Action("Index", "ClinicaMvc")">Panou MVC</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Medici", "ClinicaMvc")">Medici (MVC)</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("AnalizaLinq", "ClinicaMvc")">Analiza LINQ (MVC)</a></li>
+                </ul>
+                <span class="badge bg-warning text-dark">ASP.NET MVC 5 + EF6</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container pb-4">
+        @RenderBody()
+        <hr class="mt-5" />
+        <footer class="text-muted small d-flex justify-content-between">
+            <span>&copy; @DateTime.Now.Year - MediCare Pro | Modul ASP.NET MVC (Model - View - Controller)</span>
+            <span>Razor View Engine | Entity Framework 6 | LINQ to Databases</span>
+        </footer>
+    </div>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+</body>
+</html>
